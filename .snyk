@@ -1,0 +1,19 @@
+# Snyk (https://snyk.io) policy file, patches or ignores known vulnerabilities.
+version: v1.25.1
+# ignores vulnerabilities until expiry date; change duration by modifying expiry date
+ignore:
+  SNYK-GOLANG-GITHUBCOMVMIHAILENCOMSGPACKV5-15702238:
+    - '*':
+        reason: >-
+          SNYK-GOLANG-GITHUBCOMVMIHAILENCOMSGPACKV5-15702238 maps to CVE-2026-2454, a
+          DoS in Mattermost's Calls plugin via malformed msgpack frames over websocket.
+          No fixed version exists for the library: v5.4.1 is the latest msgpack/v5
+          release and the upstream v5 branch has had no commits since Oct 2023 (no v6
+          module). This project only wraps msgpack Marshal/Unmarshal to encode cache
+          payloads written by its own drivers - there is no untrusted
+          websocket/frame input path - and the typed decode paths enforce allocation
+          limits (1e6 slice elements / 1MB bytes). Re-evaluate when upstream publishes
+          a fix or a maintained successor.
+        expires: 2027-06-16T00:00:00.000Z
+        created: 2026-12-16T16:04:52.724Z
+patch: {}
